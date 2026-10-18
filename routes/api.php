@@ -59,6 +59,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/events/{event}/presentations', [PresentationController::class, 'byEvent']);
     Route::get('/presentations/{presentation}', [PresentationController::class, 'show']);
+    Route::get('/presentations/{presentation}/download', [PresentationController::class, 'download'])
+        ->name('presentations.download');
 
     Route::post('/assessments', [AssessmentController::class, 'store']);
 

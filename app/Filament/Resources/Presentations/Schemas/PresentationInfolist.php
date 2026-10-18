@@ -11,6 +11,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Support\Enums\TextSize;
 use Filament\Infolists\Components\TextEntry\TextEntrySize;
 use Filament\Infolists\Components\RepeatableEntry;
+use Illuminate\Support\Facades\Storage;
 
 class PresentationInfolist
 {
@@ -69,7 +70,7 @@ class PresentationInfolist
                         Grid::make(2)
                             ->schema([
                                 TextEntry::make('file_path')
-                                    ->label('Файл презентации')
+                                    ->label('Файл доклада')
                                     ->formatStateUsing(function ($state) {
                                         if (!$state) return 'Не загружен';
                                         $path = pathinfo($state);
@@ -82,7 +83,7 @@ class PresentationInfolist
                                         return $icon . ' ' . basename($state);
                                     })
                                     ->url(function ($record) {
-                                        return $record->file_path ? asset('storage/' . $record->file_path) : null;
+                                        return $record->file_path ? route('presentations.download', ['presentation' => $record->id]) : null;
                                     })
                                     ->openUrlInNewTab()
                                     ->badge()

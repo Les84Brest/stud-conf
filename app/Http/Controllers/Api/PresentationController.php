@@ -5,11 +5,15 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Models\Presentation;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PresentationController extends Controller
 {
+    use AuthorizesRequests;
+
     /**
      * Список докладов для мероприятия с оценками текущего эксперта.
      */
@@ -121,5 +125,24 @@ public function show(Request $request, Presentation $presentation): JsonResponse
             ] : null,
         ],
     ]);
+}
+
+public function download(Presentation $presentation)
+{
+    if (auth()->guest()) {
+        abort(403, 'Доступ запрещён. Требуется авторизация.');
+    }
+
+    $this->authorize('download', $presentation);
+
+    if (empty($presentation->file_path)) {
+        abort(404);
+    }
+
+    $path = $presentation->file_path;
+
+    abort_unless(Storage::disk('local')->exists($path), 404);
+
+    return Storage::disk('local')->download($path, basename($path));
 }
 }

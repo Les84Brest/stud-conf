@@ -137,7 +137,8 @@ class PresentationForm
                 Section::make('Файлы и материалы')
                     ->schema([
                         FileUpload::make('file_path')
-                            ->label('Файл презентации')
+                            ->label('Файл доклада')
+                            ->disk('local')
                             ->directory('presentations')
                             ->acceptedFileTypes([
                                 'application/pdf',
