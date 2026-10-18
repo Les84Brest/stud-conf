@@ -20,8 +20,10 @@ class AssessmentController extends Controller
     {
         $user = $request->user();
 
-        if (!$user->isExpert() && !$user->isAdmin()) {
-            return response()->json(['message' => 'Только эксперты могут оценивать'], 403);
+        if ($user->isExpert() && !$user->is_active) {
+            return response()->json([
+                'message' => 'Ваш аккаунт деактивирован. Вы можете только просматривать оценки.',
+            ], 403);
         }
 
         $validated = $request->validate([

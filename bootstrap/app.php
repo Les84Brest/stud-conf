@@ -3,6 +3,8 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Http\Middleware\CheckRole;
+use App\Http\Middleware\EnsureUserIsActive;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -16,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Регистрируем наш middleware для проверки ролей
         $middleware->alias([
             'role' => CheckRole::class,
+            'active' => EnsureUserIsActive::class,
         ]);
         
         // Добавляем глобальные middleware
