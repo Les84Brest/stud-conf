@@ -33,6 +33,7 @@ import { RecommendationBadge } from "@/components/common/recommendation-badge";
 import { useStore } from "@/context/StoreContext";
 import { cn } from "@/lib/utils";
 import apiClient from "@/bootstrap";
+import { useAuth } from "@/hooks/useAuth";
 
 const AssessmentPage = observer(function AssessmentPage() {
     const { eventId, presentationId } = useParams<{
@@ -40,8 +41,12 @@ const AssessmentPage = observer(function AssessmentPage() {
         presentationId: string;
     }>();
     const numericPresentationId = Number(presentationId);
+    const auth = useAuth();
     const { assessment } = useStore();
     const navigate = useNavigate();
+    const isReadOnly = auth.isReadOnly;
+
+    console.log('%cis read only на оценках', 'padding: 5px; background: hotpink; color: black;', isReadOnly);
 
     // Загрузка + сохранение при уходе
     useEffect(() => {
@@ -74,6 +79,21 @@ const AssessmentPage = observer(function AssessmentPage() {
     if (assessment.error && !assessment.current) {
         return (
             <AppShell title="Ошибка" breadcrumb="Главная / Оценка">
+                {/* Баннер «Только просмотр» */}
+                {isReadOnly && (
+                    <div className="mb-6 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-400">
+                        <div className="flex items-center gap-2">
+                            <AlertCircle className="size-5" />
+                            <p className="font-medium">
+                                Ваш аккаунт деактивирован
+                            </p>
+                        </div>
+                        <p className="mt-1">
+                            Вы можете просматривать свои оценки, но не можете их
+                            изменять. Обратитесь к администратору.
+                        </p>
+                    </div>
+                )}
                 <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-6 text-destructive">
                     <div className="flex items-start gap-3">
                         <AlertCircle className="mt-0.5 size-5" />
@@ -109,7 +129,8 @@ const AssessmentPage = observer(function AssessmentPage() {
             { responseType: "blob" },
         );
 
-        const contentType = response.headers["content-type"] || "application/octet-stream";
+        const contentType =
+            response.headers["content-type"] || "application/octet-stream";
         const blob = new Blob([response.data], { type: contentType });
         const url = window.URL.createObjectURL(blob);
 
@@ -348,6 +369,7 @@ const AssessmentPage = observer(function AssessmentPage() {
                                                 )
                                             }
                                             ariaLabel={`Оценка: ${criterion.name}`}
+                                            disabled={isReadOnly}
                                         />
                                     </div>
                                 );
@@ -377,6 +399,7 @@ const AssessmentPage = observer(function AssessmentPage() {
                                 placeholder="Опишите сильные и слабые стороны доклада, вашу рекомендацию…"
                                 className="min-h-32"
                                 maxLength={2000}
+                                disabled={isReadOnly}
                             />
                         </CardContent>
                     </Card>
@@ -437,32 +460,32 @@ const AssessmentPage = observer(function AssessmentPage() {
                             error={assessment.error}
                         />
                     </div>
-
-                    <Button
-                        className="mt-3 w-full"
-                        size="lg"
-                        onClick={() => void assessment.save(false)}
-                        disabled={
-                            assessment.isSaving ||
-                            !allScored ||
-                            !assessment.hasChanges
-                        }
-                    >
-                        {assessment.isSaving ? (
-                            <>
-                                <Loader2 className="size-4 animate-spin" />
-                                Сохранение…
-                            </>
-                        ) : (
-                            <>
-                                <Save className="size-4" />
-                                {assessment.isAssessed
-                                    ? "Обновить оценку"
-                                    : "Сохранить оценку"}
-                            </>
-                        )}
-                    </Button>
-
+                    {isReadOnly && (
+                        <Button
+                            className="mt-3 w-full"
+                            size="lg"
+                            onClick={() => void assessment.save(false)}
+                            disabled={
+                                assessment.isSaving ||
+                                !allScored ||
+                                !assessment.hasChanges
+                            }
+                        >
+                            {assessment.isSaving ? (
+                                <>
+                                    <Loader2 className="size-4 animate-spin" />
+                                    Сохранение…
+                                </>
+                            ) : (
+                                <>
+                                    <Save className="size-4" />
+                                    {assessment.isAssessed
+                                        ? "Обновить оценку"
+                                        : "Сохранить оценку"}
+                                </>
+                            )}
+                        </Button>
+                    )}
                     <Button
                         variant="ghost"
                         className="mt-2 w-full"

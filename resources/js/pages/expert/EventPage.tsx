@@ -19,6 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatusBadge } from "@/components/common/status-badge";
 import { useStore } from "@/context/StoreContext";
 import type { Presentation } from "@/types";
+import { useAuth } from "@/hooks/useAuth";
 
 // ============== Утилиты ==============
 function formatDate(iso: string | null): string {
@@ -42,9 +43,12 @@ const PresentationCard = observer(function PresentationCard({
     presentation: Presentation;
     eventId: number;
 }) {
+    const auth = useAuth();
     const isAssessed = presentation.my_assessment !== null;
     const authors = presentation.authors ?? [];
     const supervisors = presentation.supervisors ?? [];
+    const isReadOnly = auth.isReadOnly;
+    console.log('%cis read only', 'padding: 5px; background: hotpink; color: black;', auth);
 
     return (
         <Card className="group gap-0 overflow-hidden p-0 transition-shadow hover:shadow-md">
@@ -121,9 +125,19 @@ const PresentationCard = observer(function PresentationCard({
                 >
                     <Button
                         size="sm"
-                        variant={isAssessed ? "outline" : "default"}
+                        variant={
+                            isReadOnly
+                                ? "outline"
+                                : isAssessed
+                                  ? "outline"
+                                  : "default"
+                        }
                     >
-                        {isAssessed ? "Изменить оценку" : "Оценить"}
+                        {isReadOnly
+                            ? "Просмотр"
+                            : isAssessed
+                              ? "Изменить оценку"
+                              : "Оценить"}
                     </Button>
                 </Link>
             </div>

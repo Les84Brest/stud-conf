@@ -13,6 +13,7 @@ export type LoadingState = "idle" | "loading" | "success" | "error";
 export class AuthStore {
     user: User | null = null;
     token: string | null = localStorage.getItem(TOKEN_KEY);
+    isReadOnly = false;
     loadingState: LoadingState = "idle";
     error: string | null = null;
     initialized = false;
@@ -50,6 +51,7 @@ export class AuthStore {
             runInAction(() => {
                 this.user = response.user;
                 this.token = response.token;
+                this.isReadOnly = response.is_read_only ?? false; 
                 this.loadingState = "success";
                 this.initialized = true;
                 localStorage.setItem(TOKEN_KEY, response.token);

@@ -39,6 +39,7 @@ export class AssessmentStore {
     // ============ Computed ============
 
     get draftTotal(): number {
+
         return Object.values(this.draftValues).reduce(
             (sum, v) =>
                 sum + (typeof v === "number" && Number.isFinite(v) ? v : 0),
@@ -117,11 +118,19 @@ export class AssessmentStore {
     // ============ Actions ============
 
     setValue(key: string, value: number): void {
+        if (!this.rootStore.auth.canEdit) {
+            return;
+        }
+
         this.draftValues = { ...this.draftValues, [key]: value };
         this.scheduleAutoSave();
     }
 
     setComment(comment: string): void {
+        if (!this.rootStore.auth.canEdit) {
+            return;
+        }
+
         this.draftComment = comment;
         this.scheduleAutoSave();
     }
@@ -165,6 +174,10 @@ export class AssessmentStore {
      * @param isAutoSave — true, если вызвано автосохранением
      */
     async save(isAutoSave = false): Promise<boolean> {
+        if (!this.rootStore.auth.canEdit) {
+            return false;
+        }
+        
         if (!this.current) return false;
         if (!this.hasChanges && !isAutoSave) return false;
         if (this.saveStatus === "saving") return false;
