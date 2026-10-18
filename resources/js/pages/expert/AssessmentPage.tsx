@@ -32,6 +32,7 @@ import { StatusBadge } from "@/components/common/status-badge";
 import { RecommendationBadge } from "@/components/common/recommendation-badge";
 import { useStore } from "@/context/StoreContext";
 import { cn } from "@/lib/utils";
+import apiClient from "@/bootstrap";
 
 const AssessmentPage = observer(function AssessmentPage() {
     const { eventId, presentationId } = useParams<{
@@ -52,10 +53,7 @@ const AssessmentPage = observer(function AssessmentPage() {
 
         return () => {
             // Сохраняем только если всё ещё тот же доклад
-            if (
-                assessment.current?.id === id &&
-                assessment.hasChanges
-            ) {
+            if (assessment.current?.id === id && assessment.hasChanges) {
                 void assessment.save(true);
             }
         };
@@ -105,6 +103,25 @@ const AssessmentPage = observer(function AssessmentPage() {
         );
     }
 
+    const handlePresentationDownload = async (presentationId: number) => {
+        const response = await apiClient.get(
+            `/presentations/${presentationId}/download`,
+            { responseType: "blob" },
+        );
+
+        const contentType = response.headers["content-type"] || "application/octet-stream";
+        const blob = new Blob([response.data], { type: contentType });
+        const url = window.URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `presentation-${presentationId}`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.URL.revokeObjectURL(url);
+    };
+
     const presentation = assessment.current;
     const authors = presentation.authors ?? [];
     const supervisors = presentation.supervisors ?? [];
@@ -118,8 +135,6 @@ const AssessmentPage = observer(function AssessmentPage() {
     ).length;
 
     const presenter = authors.find((a) => a.is_presenter);
-    
-    
 
     return (
         <AppShell
@@ -172,7 +187,6 @@ const AssessmentPage = observer(function AssessmentPage() {
                         </CardTitle>
 
                         {/* 🆕 Научный руководитель в шапке */}
-                        
                         {supervisors.length > 0 && (
                             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
                                 {supervisors.map((sup, index) => (
@@ -248,16 +262,19 @@ const AssessmentPage = observer(function AssessmentPage() {
                             presentation.video_link) && (
                             <div className="flex flex-wrap gap-3">
                                 {presentation.file_path && (
-                                    <a
-                                        href={`/storage/${presentation.file_path}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            handlePresentationDownload(
+                                                presentation.id,
+                                            )
+                                        }
+                                        className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline cursor-pointer"
                                     >
                                         <FileText className="size-4" />
-                                        Открыть презентацию
+                                        Скачать доклад
                                         <ExternalLink className="size-3" />
-                                    </a>
+                                    </button>
                                 )}
                                 {presentation.video_link && (
                                     <a
