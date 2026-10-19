@@ -57,11 +57,11 @@ class AuthController extends Controller
             ]);
         }
 
-        if (!$user->is_active) {
-            throw ValidationException::withMessages([
-                'email' => ['Ваш аккаунт заблокирован. Обратитесь к администратору.'],
-            ]);
-        }
+        // if (!$user->is_active) {
+        //     throw ValidationException::withMessages([
+        //         'email' => ['Ваш аккаунт заблокирован. Обратитесь к администратору.'],
+        //     ]);
+        // }
 
         // Обновляем время последнего входа
         $user->updateLastLogin();
@@ -74,6 +74,7 @@ class AuthController extends Controller
             'user' => $user,
             'token' => $token,
             'token_type' => 'Bearer',
+            'is_read_only' => !$user->is_active,
         ]);
     }
 

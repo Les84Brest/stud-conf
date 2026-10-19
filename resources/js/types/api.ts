@@ -44,6 +44,7 @@ export interface LoginResponse {
     user: User;
     token: string;
     token_type: string;
+    is_read_only?: boolean;
 }
 
 /**

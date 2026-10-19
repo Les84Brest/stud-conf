@@ -31,15 +31,34 @@ class Event extends Model
         'end_time',
         'sort_order',
         'is_active',
+        'is_enabled',
     ];
 
     protected $casts = [
         'start_time' => 'datetime',
         'end_time' => 'datetime',
         'is_active' => 'boolean',
+        'is_enabled' => 'boolean',
         'max_score' => 'integer',
         'sort_order' => 'integer',
     ];
+
+    /**
+     * Может ли эксперт изменять оценки в этом мероприятии.
+     * Проверяет флаг мероприятия и активность эксперта.
+     */
+    public function canBeAssessedBy(User $user): bool
+    {
+        if (!$this->is_enabled) {
+            return false;
+        }
+
+        if ($user->isExpert() && !$user->is_active) {
+            return false;
+        }
+
+        return true;
+    }
 
     /**
      * Конференция, к которой относится событие

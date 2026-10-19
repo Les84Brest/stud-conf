@@ -91,7 +91,15 @@ class EventsTable
                     ->label('Активно')
                     ->boolean()
                     ->sortable(),
-                
+                IconColumn::make('is_enabled') // 👈
+                    ->label('Оценивание')
+                    ->boolean()
+                    ->trueIcon('heroicon-o-lock-open')
+                    ->falseIcon('heroicon-o-lock-closed')
+                    ->trueColor('success')
+                    ->falseColor('danger')
+                    ->sortable(),
+
                 TextColumn::make('created_at')
                     ->label('Создано')
                     ->dateTime('d.m.Y H:i')
@@ -184,6 +192,42 @@ class EventsTable
             ])
             ->bulkActions([
                 \Filament\Actions\BulkActionGroup::make([
+                    \Filament\Actions\BulkAction::make('disable_assessment')
+                        ->label('Закрыть оценивание')
+                        ->icon('heroicon-o-lock-closed')
+                        ->color('warning')
+                        ->requiresConfirmation()
+                        ->modalHeading('Закрыть оценивание')
+                        ->modalDescription('Эксперты не смогут создавать и изменять оценки в выбранных мероприятиях. Продолжить?')
+                        ->action(function ($records) {
+                            foreach ($records as $record) {
+                                $record->update(['is_enabled' => false]);
+                            }
+
+                            \Filament\Notifications\Notification::make()
+                                ->title('Оценивание закрыто')
+                                ->body('Обновлено мероприятий: ' . $records->count())
+                                ->success()
+                                ->send();
+                        })
+                        ->deselectRecordsAfterCompletion(),
+
+                    \Filament\Actions\BulkAction::make('enable_assessment')
+                        ->label('Открыть оценивание')
+                        ->icon('heroicon-o-lock-open')
+                        ->color('success')
+                        ->requiresConfirmation()
+                        ->action(function ($records) {
+                            foreach ($records as $record) {
+                                $record->update(['is_enabled' => true]);
+                            }
+
+                            \Filament\Notifications\Notification::make()
+                                ->title('Оценивание открыто')
+                                ->success()
+                                ->send();
+                        })
+                        ->deselectRecordsAfterCompletion(),
                     \Filament\Actions\DeleteBulkAction::make()
                         ->label('Удалить выбранные')
                         ->requiresConfirmation()
@@ -215,7 +259,9 @@ class EventsTable
                         ->requiresConfirmation()
                         ->modalHeading('Деактивация мероприятий')
                         ->modalDescription('Вы уверены, что хотите деактивировать выбранные мероприятия?'),
+                    
                 ]),
+
             ])
             ->defaultSort('start_time', 'asc')
             ->searchable()

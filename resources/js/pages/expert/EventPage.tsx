@@ -8,6 +8,7 @@ import {
     Clock,
     FileText,
     GraduationCap,
+    Lock,
     User,
 } from "lucide-react";
 import { observer } from "mobx-react-lite";
@@ -19,6 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatusBadge } from "@/components/common/status-badge";
 import { useStore } from "@/context/StoreContext";
 import type { Presentation } from "@/types";
+import { useAuth } from "@/hooks/useAuth";
 
 // ============== Утилиты ==============
 function formatDate(iso: string | null): string {
@@ -42,9 +44,12 @@ const PresentationCard = observer(function PresentationCard({
     presentation: Presentation;
     eventId: number;
 }) {
+    const auth = useAuth();
     const isAssessed = presentation.my_assessment !== null;
+    const canEdit = presentation.can_edit ?? true;
     const authors = presentation.authors ?? [];
     const supervisors = presentation.supervisors ?? [];
+    const isReadOnly = auth.isReadOnly;
 
     return (
         <Card className="group gap-0 overflow-hidden p-0 transition-shadow hover:shadow-md">
@@ -121,9 +126,19 @@ const PresentationCard = observer(function PresentationCard({
                 >
                     <Button
                         size="sm"
-                        variant={isAssessed ? "outline" : "default"}
+                        variant={
+                            isReadOnly
+                                ? "outline"
+                                : isAssessed
+                                  ? "outline"
+                                  : "default"
+                        }
                     >
-                        {isAssessed ? "Изменить оценку" : "Оценить"}
+                        {!canEdit
+                            ? "Просмотр"
+                            : isAssessed
+                              ? "Изменить оценку"
+                              : "Оценить"}
                     </Button>
                 </Link>
             </div>
@@ -179,12 +194,20 @@ const EventPage = observer(function EventPage() {
             }
             actions={
                 event ? (
-                    <Badge variant="outline">
-                        {event.type === "section" && "Секция"}
-                        {event.type === "olympiad" && "Олимпиада"}
-                        {event.type === "round_table" && "Круглый стол"}
-                        {event.type === "master_class" && "Мастер-класс"}
-                    </Badge>
+                    <div className="flex items-center gap-2">
+                        <Badge variant="outline">
+                            {event.type === "section" && "Секция"}
+                            {event.type === "olympiad" && "Олимпиада"}
+                            {event.type === "round_table" && "Круглый стол"}
+                            {event.type === "master_class" && "Мастер-класс"}
+                        </Badge>
+                        {!event.is_enabled && (
+                            <Badge variant="danger">
+                                <Lock className="size-3" />
+                                Оценивание закрыто
+                            </Badge>
+                        )}
+                    </div>
                 ) : null
             }
         >

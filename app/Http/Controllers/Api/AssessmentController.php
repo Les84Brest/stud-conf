@@ -20,8 +20,10 @@ class AssessmentController extends Controller
     {
         $user = $request->user();
 
-        if (!$user->isExpert() && !$user->isAdmin()) {
-            return response()->json(['message' => 'Только эксперты могут оценивать'], 403);
+        if ($user->isExpert() && !$user->is_active) {
+            return response()->json([
+                'message' => 'Ваш аккаунт деактивирован. Вы можете только просматривать оценки.',
+            ], 403);
         }
 
         $validated = $request->validate([
@@ -35,11 +37,20 @@ class AssessmentController extends Controller
             $validated['presentation_id']
         );
 
+        if ($user->isExpert() && !$event->canBeAssessedBy($user)) {
+            return response()->json([
+                'message' => $event->is_enabled
+                    ? 'Ваш аккаунт деактивирован. Вы можете только просматривать оценки.'
+                    : 'Оценивание в этом мероприятии закрыто администратором.',
+            ], 403);
+        }
+
         // Проверка доступа
         if ($user->isExpert() && !$presentation->event->experts()->where('users.id', $user->id)->exists()) {
             return response()->json(['message' => 'Доступ запрещён'], 403);
         }
 
+       
         // Валидация критериев: ключи должны совпадать с критериями мероприятия
         $eventCriteria = $presentation->event->criteria->keyBy('key');
         $criteriaValues = $validated['criteria_values'];

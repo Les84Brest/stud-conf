@@ -51,7 +51,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/all-roles', [TestController::class, 'allRoles']);
 });
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware('auth:sanctum', 'active')->group(function () {
     // ... существующие маршруты
 
     Route::get('/events', [EventController::class, 'index']);
