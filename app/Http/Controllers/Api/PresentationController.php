@@ -30,6 +30,8 @@ class PresentationController extends Controller
             return response()->json(['message' => 'Доступ запрещён'], 403);
         }
 
+        $canEdit = $user->isAdmin() || $event->canBeAssessedBy($user);
+
         $presentations = Presentation::query()
             ->where('event_id', $event->id)
             ->withCount('assessments')
@@ -42,7 +44,7 @@ class PresentationController extends Controller
             ])
             ->orderBy('title')
             ->get()
-            ->map(function ($presentation) use ($user) {
+            ->map(function ($presentation) use ($user, $canEdit) {
                 $myAssessment = $presentation->assessments->first();
 
                 return [
@@ -64,11 +66,16 @@ class PresentationController extends Controller
                         'comment' => $myAssessment->comment,
                         'saved_at' => $myAssessment->saved_at,
                     ] : null,
+                    'can_edit' => $canEdit,
                 ];
             });
 
         return response()->json([
             'data' => $presentations,
+            'meta' => [
+                'event_is_enabled' => $event->is_enabled, 
+                'can_edit' => $canEdit, 
+            ],
         ]);
     }
 
@@ -77,7 +84,7 @@ public function show(Request $request, Presentation $presentation): JsonResponse
     $user = $request->user();
 
     $presentation->load([
-        'event:id,title,max_score,conference_id',
+        'event:id,title,max_score,conference_id,is_enabled',
         'event.criteria' => function ($q) {
             $q->where('is_active', true)->orderBy('sort_order');
         },
@@ -91,12 +98,15 @@ public function show(Request $request, Presentation $presentation): JsonResponse
     $myAssessment = $presentation->assessments()
         ->where('expert_id', $user->id)
         ->first();
+    
+    $canEdit = $user->isAdmin() || $presentation->event->canBeAssessedBy($user);
 
     return response()->json([
         'data' => [
             'id' => $presentation->id,
             'title' => $presentation->title,
             'abstract' => $presentation->abstract,
+            'is_enabled' => $presentation->event->is_enabled,
             'status' => $presentation->status,
             'file_path' => $presentation->file_path,
             'video_link' => $presentation->video_link,
@@ -116,6 +126,7 @@ public function show(Request $request, Presentation $presentation): JsonResponse
             ],
             'authors' => $presentation->authors,
             'supervisors' => $presentation->supervisors,
+            'can_edit' => $canEdit,
             'my_assessment' => $myAssessment ? [
                 'id' => $myAssessment->id,
                 'total_score' => $myAssessment->total_score,

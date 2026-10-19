@@ -54,7 +54,16 @@ class EventInfolist
                                         default => $state,
                                     }),
                             ]),
+                        Grid::make(2)
+                            ->schema([
+                                IconEntry::make('is_active')
+                                    ->label('Мероприятие активно')
+                                    ->boolean(),
 
+                                IconEntry::make('is_enabled') // 👈
+                                    ->label('Оценивание открыто')
+                                    ->boolean(),
+                            ]),
                         TextEntry::make('description')
                             ->label('Описание')
                             ->columnSpanFull()
