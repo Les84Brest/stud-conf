@@ -8,6 +8,7 @@ import {
     Clock,
     FileText,
     GraduationCap,
+    Lock,
     User,
 } from "lucide-react";
 import { observer } from "mobx-react-lite";
@@ -45,10 +46,10 @@ const PresentationCard = observer(function PresentationCard({
 }) {
     const auth = useAuth();
     const isAssessed = presentation.my_assessment !== null;
+    const canEdit = presentation.can_edit ?? true;
     const authors = presentation.authors ?? [];
     const supervisors = presentation.supervisors ?? [];
     const isReadOnly = auth.isReadOnly;
-    console.log('%cis read only', 'padding: 5px; background: hotpink; color: black;', auth);
 
     return (
         <Card className="group gap-0 overflow-hidden p-0 transition-shadow hover:shadow-md">
@@ -133,7 +134,7 @@ const PresentationCard = observer(function PresentationCard({
                                   : "default"
                         }
                     >
-                        {isReadOnly
+                        {!canEdit
                             ? "Просмотр"
                             : isAssessed
                               ? "Изменить оценку"
@@ -193,12 +194,20 @@ const EventPage = observer(function EventPage() {
             }
             actions={
                 event ? (
-                    <Badge variant="outline">
-                        {event.type === "section" && "Секция"}
-                        {event.type === "olympiad" && "Олимпиада"}
-                        {event.type === "round_table" && "Круглый стол"}
-                        {event.type === "master_class" && "Мастер-класс"}
-                    </Badge>
+                    <div className="flex items-center gap-2">
+                        <Badge variant="outline">
+                            {event.type === "section" && "Секция"}
+                            {event.type === "olympiad" && "Олимпиада"}
+                            {event.type === "round_table" && "Круглый стол"}
+                            {event.type === "master_class" && "Мастер-класс"}
+                        </Badge>
+                        {!event.is_enabled && (
+                            <Badge variant="danger">
+                                <Lock className="size-3" />
+                                Оценивание закрыто
+                            </Badge>
+                        )}
+                    </div>
                 ) : null
             }
         >

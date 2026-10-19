@@ -29,6 +29,7 @@ export interface Event {
     end_time: string;
     sort_order: number;
     is_active: boolean;
+    is_enabled: boolean; 
     created_at: string;
     updated_at: string;
 
@@ -122,6 +123,7 @@ export interface Presentation {
     my_assessment?: AssessmentSummary | null;
 
     event?: Event;
+    can_edit?: boolean;
     created_at: string;
     updated_at: string;
 }
@@ -143,15 +145,18 @@ export interface PresentationDetail {
     title: string;
     abstract: string | null;
     status: PresentationStatus;
+    is_enabled: boolean;
     file_path: string | null;
     video_link: string | null;
     submitted_at: string | null;
+
     event: {
         id: number;
         title: string;
         max_score: number;
         criteria: EventCriteria[];
     };
+    can_edit: boolean;
     authors: PresentationAuthor[];
     supervisors: PresentationSupervisor[];
     my_assessment: AssessmentSummary | null;

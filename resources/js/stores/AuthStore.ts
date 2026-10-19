@@ -37,6 +37,11 @@ export class AuthStore {
         return this.user?.role === "expert";
     }
 
+    get canEdit(): boolean {
+        if (!this.user) return false;
+        return !this.isReadOnly && (this.user.role === "admin" || this.user.role === "expert");
+    }
+
     get isLoading(): boolean {
         return this.loadingState === "loading";
     }

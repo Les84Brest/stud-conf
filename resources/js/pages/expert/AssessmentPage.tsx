@@ -9,6 +9,7 @@ import {
     FileText,
     GraduationCap,
     Loader2,
+    Lock,
     Save,
     Tag,
     User,
@@ -44,9 +45,11 @@ const AssessmentPage = observer(function AssessmentPage() {
     const auth = useAuth();
     const { assessment } = useStore();
     const navigate = useNavigate();
-    const isReadOnly = auth.isReadOnly;
 
-    console.log('%cis read only на оценках', 'padding: 5px; background: hotpink; color: black;', isReadOnly);
+    const presentation = assessment.current;
+    const isReadOnly = auth.isReadOnly || !presentation?.can_edit;
+    const isClosed = !presentation?.is_enabled;
+    const isDeactivated = auth.isReadOnly;
 
     // Загрузка + сохранение при уходе
     useEffect(() => {
@@ -123,6 +126,10 @@ const AssessmentPage = observer(function AssessmentPage() {
         );
     }
 
+    if (!presentation) {
+        return null;
+    }
+
     const handlePresentationDownload = async (presentationId: number) => {
         const response = await apiClient.get(
             `/presentations/${presentationId}/download`,
@@ -143,7 +150,7 @@ const AssessmentPage = observer(function AssessmentPage() {
         window.URL.revokeObjectURL(url);
     };
 
-    const presentation = assessment.current;
+    
     const authors = presentation.authors ?? [];
     const supervisors = presentation.supervisors ?? [];
     const criteria = presentation.event.criteria ?? [];
@@ -185,6 +192,26 @@ const AssessmentPage = observer(function AssessmentPage() {
                 </Button>
             }
         >
+            {/* Баннер: мероприятие закрыто */}
+            {isClosed && !isDeactivated && (
+                <div className="mb-6 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-400">
+                    <div className="flex items-center gap-2">
+                        <Lock className="size-5" />
+                        <p className="font-medium">Оценивание закрыто</p>
+                    </div>
+                    <p className="mt-1">
+                        Администратор закрыл оценивание в этом мероприятии. Вы
+                        можете просматривать оценки, но не можете их изменять.
+                    </p>
+                </div>
+            )}
+
+            {/* Баннер: аккаунт деактивирован */}
+            {isDeactivated && (
+                <div className="mb-6 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 ...">
+                    {/* как было раньше */}
+                </div>
+            )}
             {/* ============ Карточка доклада ============ */}
             <section className="mb-6">
                 <Card>
