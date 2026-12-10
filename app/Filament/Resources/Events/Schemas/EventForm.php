@@ -15,6 +15,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Schemas\Components\Grid;
 use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Builder;
 
 class EventForm
 {
@@ -57,7 +58,7 @@ class EventForm
                                     ->label('Название мероприятия')
                                     ->required()
                                     ->maxLength(255)
-                                    ->placeholder('Бухгалтерский учет и аудит - 1')
+                                    ->placeholder('Название серции, олимпиады, мастер-класса и т.д.')
                                     ->live(onBlur: true)
                                     ->afterStateUpdated(function (string $state, callable $set, callable $get) {
                                         $conferenceId = $get('conference_id');
@@ -145,7 +146,12 @@ class EventForm
                     ->schema([
                         Select::make('criteria')
                             ->label('Критерии оценки')
-                            ->relationship('criteria', 'name')
+                            ->relationship(
+                                name: 'criteria',
+                                titleAttribute: 'name',
+                                modifyQueryUsing: fn (Builder $query) => $query
+                                    ->where('is_active', true),
+                            )
                             ->multiple()
                             ->preload()
                             ->searchable()
