@@ -11,6 +11,11 @@ class CreateAssessment extends CreateRecord
     protected static string $resource = AssessmentResource::class;
     protected static ?string $title = 'Создание оценки';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Создание оценки';
+    }
+
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

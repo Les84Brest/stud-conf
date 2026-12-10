@@ -10,6 +10,7 @@ class ListConferences extends ListRecords
 {
     protected static string $resource = ConferenceResource::class;
     protected static ?string $title = 'Конференции';
+   
 
     protected function getHeaderActions(): array
     {
@@ -18,5 +19,10 @@ class ListConferences extends ListRecords
                 ->label('Новая конференция')
                 ->icon('heroicon-o-plus'),
         ];
+    }
+
+    public function getBreadcrumb(): string
+    {
+        return 'Список конференций';
     }
 }

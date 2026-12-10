@@ -12,6 +12,11 @@ class EditPresentation extends EditRecord
     protected static string $resource = PresentationResource::class;
     protected static ?string $title = 'Изменить доклад';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Изменение доклада';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

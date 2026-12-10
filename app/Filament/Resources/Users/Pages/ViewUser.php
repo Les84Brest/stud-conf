@@ -12,6 +12,11 @@ class ViewUser extends ViewRecord
     protected static string $resource = UserResource::class;
     protected static ?string $title = 'Просмотр пользователя';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Просмотр пользователя';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

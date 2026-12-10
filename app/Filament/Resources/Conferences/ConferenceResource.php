@@ -35,10 +35,15 @@ class ConferenceResource extends Resource
     protected static string|UnitEnum|null $navigationGroup = 'Управление конференциями';
 
     protected static ?string $navigationLabel = 'Конференции';
+
+    protected static ?string $breadcrumb = 'Конференции';
+
+    protected static ?string $modelLabel = 'конференция';
+    protected static ?string $pluralModelLabel = 'конференции';
     
     protected static ?string $recordTitleAttribute = 'title';
 
-public static function form(Schema $schema): Schema
+    public static function form(Schema $schema): Schema
     {
         return ConferenceForm::configure($schema);
     }
@@ -104,6 +109,7 @@ public static function form(Schema $schema): Schema
             //
         ];
     }
+
     
      public static function getPages(): array
     {

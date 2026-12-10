@@ -32,6 +32,11 @@ class EventResource extends Resource
     protected static string|UnitEnum|null $navigationGroup = 'Управление конференциями';
 
     protected static ?string $navigationLabel = 'Мероприятия';
+
+    protected static ?string $breadcrumb = 'Мероприятия';
+
+    protected static ?string $modelLabel = 'мероприятие';
+    protected static ?string $pluralModelLabel = 'мероприятия';
     
     protected static ?int $navigationSort = 2;
     

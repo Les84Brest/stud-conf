@@ -13,6 +13,11 @@ class ViewEvent extends ViewRecord
     protected static string $resource = EventResource::class;
     protected static ?string $title = 'Просмотр мероприятия';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Просмотр мероприятия';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

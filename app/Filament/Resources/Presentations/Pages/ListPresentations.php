@@ -11,6 +11,11 @@ class ListPresentations extends ListRecords
     protected static string $resource = PresentationResource::class;
     protected static ?string $title = 'Доклады';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Список докладов';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

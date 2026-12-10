@@ -32,6 +32,11 @@ class CriteriaResource extends Resource
     protected static string|UnitEnum|null $navigationGroup = 'Управление конференциями';
 
     protected static ?string $navigationLabel = 'Критерии оценок';
+
+    protected static ?string $breadcrumb = 'Критерии оценок';
+
+    protected static ?string $modelLabel = 'критерий';
+    protected static ?string $pluralModelLabel = 'критерии';
     
     protected static ?int $navigationSort = 4;
     

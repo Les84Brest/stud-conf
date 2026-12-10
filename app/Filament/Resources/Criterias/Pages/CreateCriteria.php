@@ -11,6 +11,11 @@ class CreateCriteria extends CreateRecord
     protected static string $resource = CriteriaResource::class;
     protected static ?string $title = 'Создание критерия';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Создание критерия';
+    }
+
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

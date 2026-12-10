@@ -12,6 +12,11 @@ class EditEvent extends EditRecord
     protected static string $resource = EventResource::class;
     protected static ?string $title = 'Изменить мероприятие';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Изменение мероприятия';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

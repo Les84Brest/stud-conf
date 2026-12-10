@@ -12,6 +12,11 @@ class EditCriteria extends EditRecord
     protected static string $resource = CriteriaResource::class;
     protected static ?string $title = 'Изменить критерий';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Изменение критерия';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

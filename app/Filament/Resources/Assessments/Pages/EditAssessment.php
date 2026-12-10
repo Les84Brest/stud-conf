@@ -12,6 +12,11 @@ class EditAssessment extends EditRecord
     protected static string $resource = AssessmentResource::class;
     protected static ?string $title = 'Изменить оценку';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Изменение оценки';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

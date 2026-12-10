@@ -11,6 +11,11 @@ class ListAssessments extends ListRecords
     protected static string $resource = AssessmentResource::class;
     protected static ?string $title = 'Оценки';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Список оценок';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

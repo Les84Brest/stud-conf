@@ -12,6 +12,11 @@ class EditUser extends EditRecord
     protected static string $resource = UserResource::class;
     protected static ?string $title = 'Изменить пользователя';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Изменение пользователя';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

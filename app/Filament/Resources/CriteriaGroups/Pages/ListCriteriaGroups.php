@@ -11,6 +11,11 @@ class ListCriteriaGroups extends ListRecords
     protected static string $resource = CriteriaGroupResource::class;
     protected static ?string $title = 'Группы критериев';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Список групп критериев';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

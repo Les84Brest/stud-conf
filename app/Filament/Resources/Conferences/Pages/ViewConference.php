@@ -11,6 +11,11 @@ class ViewConference extends ViewRecord
     protected static string $resource = ConferenceResource::class;
     protected static ?string $title = 'Просмотр конференции';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Просмотр конференции';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

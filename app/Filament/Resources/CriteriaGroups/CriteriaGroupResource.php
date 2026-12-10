@@ -31,6 +31,11 @@ class CriteriaGroupResource extends Resource
     
     protected static string|UnitEnum|null $navigationGroup = 'Управление конференциями';
     protected static ?string $navigationLabel = 'Группы критериев';
+
+    protected static ?string $breadcrumb = 'Группы критериев';
+
+    protected static ?string $modelLabel = 'группа критериев';
+    protected static ?string $pluralModelLabel = 'группы критериев';
     
     protected static ?int $navigationSort = 3;
     

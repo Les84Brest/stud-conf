@@ -30,6 +30,11 @@ class AssessmentResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedStar;
 
     protected static ?string $navigationLabel = 'Оценки';
+
+    protected static ?string $breadcrumb = 'Оценки';
+
+    protected static ?string $modelLabel = 'оценка';
+    protected static ?string $pluralModelLabel = 'оценки';
     
     protected static string|UnitEnum|null $navigationGroup = 'Оценки и отчеты';
     

@@ -35,4 +35,9 @@ class ListUsers extends ListRecords
                 ->icon('heroicon-o-plus'),
         ];
     }
+
+       public function getBreadcrumb(): string
+    {
+        return 'Список пользователей';
+    }
 }

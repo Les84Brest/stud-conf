@@ -12,6 +12,11 @@ class EditCriteriaGroup extends EditRecord
     protected static string $resource = CriteriaGroupResource::class;
     protected static ?string $title = 'Изменить группу критериев';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Изменение группы критериев';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

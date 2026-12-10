@@ -13,6 +13,11 @@ class ViewCriteriaGroup extends ViewRecord
     protected static string $resource = CriteriaGroupResource::class;
     protected static ?string $title = 'Просмотр группы критериев';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Просмотр группы критериев';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

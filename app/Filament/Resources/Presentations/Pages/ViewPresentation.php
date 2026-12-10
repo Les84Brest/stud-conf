@@ -13,6 +13,11 @@ class ViewPresentation extends ViewRecord
     protected static string $resource = PresentationResource::class;
     protected static ?string $title = 'Просмотр доклада';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Просмотр доклада';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

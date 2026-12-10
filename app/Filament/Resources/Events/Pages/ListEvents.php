@@ -11,6 +11,7 @@ class ListEvents extends ListRecords
     protected static string $resource = EventResource::class;
     protected static ?string $title = 'Мероприятия';
     protected static ?string $navigationLabel = 'Мероприятия';
+    
 
     protected function getHeaderActions(): array
     {
@@ -19,5 +20,10 @@ class ListEvents extends ListRecords
                 ->label('Новое мероприятие')
                 ->icon('heroicon-o-plus'),
         ];
+    }
+    
+    public function getBreadcrumb(): string
+    {
+        return 'Список мероприятий';
     }
 }

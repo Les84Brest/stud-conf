@@ -9,4 +9,9 @@ class CreateConference extends CreateRecord
 {
     protected static string $resource = ConferenceResource::class;
     protected static ?string $title = 'Создание конференции';
+
+    public function getBreadcrumb(): string
+    {
+        return 'Создание конференции';
+    }
 }

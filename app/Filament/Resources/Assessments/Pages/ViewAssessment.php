@@ -13,6 +13,11 @@ class ViewAssessment extends ViewRecord
     protected static string $resource = AssessmentResource::class;
     protected static ?string $title = 'Просмотр оценки';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Просмотр оценки';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

@@ -11,6 +11,11 @@ class CreateEvent extends CreateRecord
     protected static string $resource = EventResource::class;
     protected static ?string $title = 'Создание мероприятия';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Создание мероприятия';
+    }
+
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

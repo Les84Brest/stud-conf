@@ -12,6 +12,11 @@ class EditConference extends EditRecord
     protected static string $resource = ConferenceResource::class;
     protected static ?string $title = 'Изменить конференцию';
 
+    public function getBreadcrumb(): string
+    {
+        return 'Изменение конференции';
+    }
+
     protected function getHeaderActions(): array
     {
         return [
