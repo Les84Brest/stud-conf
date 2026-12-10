@@ -9,6 +9,7 @@ use Filament\Resources\Pages\ViewRecord;
 class ViewConference extends ViewRecord
 {
     protected static string $resource = ConferenceResource::class;
+    protected static ?string $title = 'Просмотр конференции';
 
     protected function getHeaderActions(): array
     {

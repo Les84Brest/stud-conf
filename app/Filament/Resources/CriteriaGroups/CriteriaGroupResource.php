@@ -30,6 +30,7 @@ class CriteriaGroupResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
     
     protected static string|UnitEnum|null $navigationGroup = 'Управление конференциями';
+    protected static ?string $navigationLabel = 'Группы критериев';
     
     protected static ?int $navigationSort = 3;
     

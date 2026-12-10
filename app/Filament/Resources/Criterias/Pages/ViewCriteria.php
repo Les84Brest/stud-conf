@@ -11,6 +11,7 @@ use Filament\Resources\Pages\ViewRecord;
 class ViewCriteria extends ViewRecord
 {
     protected static string $resource = CriteriaResource::class;
+    protected static ?string $title = 'Просмотр критерия';
 
     protected function getHeaderActions(): array
     {

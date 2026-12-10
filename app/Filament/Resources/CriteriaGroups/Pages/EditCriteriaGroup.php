@@ -10,6 +10,7 @@ use Filament\Resources\Pages\EditRecord;
 class EditCriteriaGroup extends EditRecord
 {
     protected static string $resource = CriteriaGroupResource::class;
+    protected static ?string $title = 'Изменить группу критериев';
 
     protected function getHeaderActions(): array
     {

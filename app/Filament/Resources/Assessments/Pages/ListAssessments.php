@@ -9,6 +9,7 @@ use Filament\Resources\Pages\ListRecords;
 class ListAssessments extends ListRecords
 {
     protected static string $resource = AssessmentResource::class;
+    protected static ?string $title = 'Оценки';
 
     protected function getHeaderActions(): array
     {

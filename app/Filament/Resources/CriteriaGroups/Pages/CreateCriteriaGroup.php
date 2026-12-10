@@ -9,6 +9,7 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateCriteriaGroup extends CreateRecord
 {
     protected static string $resource = CriteriaGroupResource::class;
+    protected static ?string $title = 'Создание группы критериев';
 
     protected function getRedirectUrl(): string
     {

@@ -33,6 +33,8 @@ class ConferenceResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
     
     protected static string|UnitEnum|null $navigationGroup = 'Управление конференциями';
+
+    protected static ?string $navigationLabel = 'Конференции';
     
     protected static ?string $recordTitleAttribute = 'title';
 

@@ -10,6 +10,7 @@ use Filament\Resources\Pages\EditRecord;
 class EditPresentation extends EditRecord
 {
     protected static string $resource = PresentationResource::class;
+    protected static ?string $title = 'Изменить доклад';
 
     protected function getHeaderActions(): array
     {

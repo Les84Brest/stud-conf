@@ -11,6 +11,7 @@ use Filament\Resources\Pages\ViewRecord;
 class ViewEvent extends ViewRecord
 {
     protected static string $resource = EventResource::class;
+    protected static ?string $title = 'Просмотр мероприятия';
 
     protected function getHeaderActions(): array
     {

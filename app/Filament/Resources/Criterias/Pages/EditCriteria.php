@@ -10,6 +10,7 @@ use Filament\Resources\Pages\EditRecord;
 class EditCriteria extends EditRecord
 {
     protected static string $resource = CriteriaResource::class;
+    protected static ?string $title = 'Изменить критерий';
 
     protected function getHeaderActions(): array
     {

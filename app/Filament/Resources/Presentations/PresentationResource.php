@@ -30,6 +30,8 @@ class PresentationResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
     
     protected static string|UnitEnum|null $navigationGroup = 'Управление контентом';
+
+    protected static ?string $navigationLabel = 'Доклады';
     
     protected static ?int $navigationSort = 2;
     

@@ -9,6 +9,7 @@ use Filament\Resources\Pages\ListRecords;
 class ListCriterias extends ListRecords
 {
     protected static string $resource = CriteriaResource::class;
+    protected static ?string $title = 'Критерии оценки';
 
     protected function getHeaderActions(): array
     {

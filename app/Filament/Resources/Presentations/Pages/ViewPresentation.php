@@ -11,6 +11,7 @@ use Filament\Resources\Pages\ViewRecord;
 class ViewPresentation extends ViewRecord
 {
     protected static string $resource = PresentationResource::class;
+    protected static ?string $title = 'Просмотр доклада';
 
     protected function getHeaderActions(): array
     {

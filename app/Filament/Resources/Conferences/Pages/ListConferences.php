@@ -9,6 +9,7 @@ use Filament\Resources\Pages\ListRecords;
 class ListConferences extends ListRecords
 {
     protected static string $resource = ConferenceResource::class;
+    protected static ?string $title = 'Конференции';
 
     protected function getHeaderActions(): array
     {

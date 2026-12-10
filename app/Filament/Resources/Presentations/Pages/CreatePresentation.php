@@ -9,6 +9,7 @@ use Filament\Resources\Pages\CreateRecord;
 class CreatePresentation extends CreateRecord
 {
     protected static string $resource = PresentationResource::class;
+    protected static ?string $title = 'Создание доклада';
 
     protected function getRedirectUrl(): string
     {

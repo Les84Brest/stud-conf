@@ -30,6 +30,8 @@ class CriteriaResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
     
     protected static string|UnitEnum|null $navigationGroup = 'Управление конференциями';
+
+    protected static ?string $navigationLabel = 'Критерии оценок';
     
     protected static ?int $navigationSort = 4;
     

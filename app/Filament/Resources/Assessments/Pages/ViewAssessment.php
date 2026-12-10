@@ -11,6 +11,7 @@ use Filament\Resources\Pages\ViewRecord;
 class ViewAssessment extends ViewRecord
 {
     protected static string $resource = AssessmentResource::class;
+    protected static ?string $title = 'Просмотр оценки';
 
     protected function getHeaderActions(): array
     {

@@ -30,6 +30,8 @@ class EventResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
     
     protected static string|UnitEnum|null $navigationGroup = 'Управление конференциями';
+
+    protected static ?string $navigationLabel = 'Мероприятия';
     
     protected static ?int $navigationSort = 2;
     

@@ -10,6 +10,7 @@ use Filament\Resources\Pages\EditRecord;
 class EditAssessment extends EditRecord
 {
     protected static string $resource = AssessmentResource::class;
+    protected static ?string $title = 'Изменить оценку';
 
     protected function getHeaderActions(): array
     {
