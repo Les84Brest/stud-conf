@@ -37,6 +37,14 @@ class AssessmentController extends Controller
             $validated['presentation_id']
         );
 
+        $event = $presentation->event;
+
+        if (!$user->isAdmin() && !$user->isExpert()) {
+            return response()->json([
+                'message' => 'Только администратор или эксперт может сохранять оценки.',
+            ], 403);
+        }
+
         if ($user->isExpert() && !$event->canBeAssessedBy($user)) {
             return response()->json([
                 'message' => $event->is_enabled
@@ -46,7 +54,7 @@ class AssessmentController extends Controller
         }
 
         // Проверка доступа
-        if ($user->isExpert() && !$presentation->event->experts()->where('users.id', $user->id)->exists()) {
+        if ($user->isExpert() && !$event->experts()->where('users.id', $user->id)->exists()) {
             return response()->json(['message' => 'Доступ запрещён'], 403);
         }
 
